@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Rendra &amp; Sekar · Kenangan Bareng</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b0a0d">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"><i></i><i></i></div>
+<header><div class="logo" data-go="home">R <span style="font-style:italic">&amp;</span> S<small>KENANGAN</small></div>
+<nav>
+<button data-go="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Beranda</button>
+<button data-go="kumpul"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>Kumpulkan</button>
+<button data-go="galeri"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4 4.5"/></svg>Moment</button>
+<button data-go="ucapan"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>Ucapan</button>
+</nav></header>
+<main>
+<div id="local" class="note" hidden>Mode pratinjau: data hanya tersimpan sementara di perangkat ini. Buka lewat tautan yang dibagikan agar semua tamu berbagi satu album.</div>
+
+<section class="view on" id="v-home">
+<div class="hero">
+<p class="eyebrow">Wilujeng Sumping</p>
+<h1>Rendra <span>&amp;</span> Sekar</h1>
+<p class="sub">Agus Rendra &amp; Ayu Sekar Ningrum</p>
+<div class="arch"><div id="slides"></div></div>
+<p class="pep">“Silih asih, silih asah, silih asuh.”</p>
+<p style="max-width:520px;margin:0 auto;opacity:.85">Hatur nuhun atas doa dan kehadiran Anda. Titipkan foto-foto terbaik dari hari bahagia kami, dan mari kumpulkan kenangan bersama di satu tempat.</p>
+</div>
+<div class="bt"></div>
+<div class="cta">
+<button data-go="kumpul"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg><div><h3>Kumpulkan Moment</h3><p>Unggah foto dari hari bahagia</p></div></button>
+<button data-go="galeri"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3L16 12l4 4.5"/></svg><div><h3>Lihat Moment</h3><p>Jelajahi kenangan para tamu</p></div></button>
+<button data-go="ucapan"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><div><h3>Ucapan Selamat</h3><p>Tulis doa untuk mempelai</p></div></button>
+</div>
+<div class="stats"><div><b id="s1">0</b><span>Moment</span></div><div><b id="s2">0</b><span>Ucapan</span></div><div><b id="s3">0</b><span>Tamu</span></div></div>
+<h2 class="t" style="text-align:center">Potret Mempelai</h2>
+<div class="strip" id="strip"></div>
+</section>
+
+<section class="view" id="v-kumpul">
+<h2 class="t">Kumpulkan Moment</h2>
+<p class="lead">Bagikan foto terbaikmu. Foto langsung tayang di galeri. Mohon unggah foto yang pantas.</p>
+<div class="card">
+<div id="closed" class="note" hidden>Pengumpulan foto sedang ditutup oleh admin.</div>
+<form id="fUp" onsubmit="return false">
+<label for="un">Nama Anda</label><input id="un" maxlength="40" placeholder="Contoh: Teh Rina, kerabat dari Lembang" autocomplete="name">
+<label for="uc">Kategori</label><select id="uc"></select>
+<label for="ucap">Keterangan foto (opsional)</label><textarea id="ucap" rows="2" maxlength="160" placeholder="Ceritakan momen ini…"></textarea>
+<div class="chips" id="chal"></div>
+<label class="btn" style="display:block;text-align:center;line-height:34px;margin:14px 0 8px">📷 Ambil foto langsung<input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
+<label class="drop"><input id="file" type="file" accept="image/*" multiple><b style="font-size:26px">🖼️</b><br><b>Pilih dari galeri ponsel</b><br><small>Maksimal 6 foto per kiriman, otomatis dikecilkan</small></label>
+<div class="pv" id="pv"></div>
+<button class="btn" id="send" style="width:100%">Kirim Moment</button>
+</form></div>
+<h2 class="t" style="font-size:26px">Kiriman Saya</h2>
+<div class="grid" id="mine"></div>
+</section>
+
+<section class="view" id="v-galeri">
+<h2 class="t">Moment Bersama</h2>
+<p class="lead">Ketuk foto untuk memperbesar, geser kiri-kanan untuk berpindah, ketuk dua kali untuk memberi ♥.</p>
+<div class="chips lt" id="chips"></div>
+<div class="ctl" style="justify-content:flex-start;margin-bottom:12px"><button class="btn s" id="show">▶ Putar Slideshow</button><button class="btn s o" style="color:var(--pi)" id="share">🔗 Bagikan Album</button></div>
+<div class="grid" id="grid"></div>
+<button class="btn fab" data-go="kumpul">＋ Kirim foto</button>
+</section>
+
+<section class="view" id="v-ucapan">
+<h2 class="t">Ucapan &amp; Doa</h2>
+<p class="lead">Tinggalkan doa terbaikmu untuk Rendra dan Sekar.</p>
+<div class="card"><form id="fW" onsubmit="return false">
+<label for="wn">Nama Anda</label><input id="wn" maxlength="40" autocomplete="name">
+<label for="wr">Hubungan dengan mempelai (opsional)</label><input id="wr" maxlength="40" placeholder="Sahabat, keluarga, rekan kerja…">
+<label for="wm">Ucapan</label><textarea id="wm" rows="4" maxlength="400"></textarea>
+<div class="chips" id="wch"></div>
+<button class="btn" id="wsend" style="width:100%">Kirim Ucapan 💌</button></form></div>
+<div class="wall" id="wall"></div>
+</section>
+
+<section class="view" id="v-admin">
+<h2 class="t">Portal Admin</h2>
+<div class="card" id="alogin"><label for="ap">Kata sandi admin</label><input id="ap" type="password" autocomplete="off"><p id="aerr" style="color:#b3261e;margin:6px 0"></p><button class="btn" id="ago">Masuk</button></div>
+<div id="apanel" hidden>
+<div class="tabs" id="atabs"></div>
+<div class="card" id="abody"></div>
+<button class="btn o s" id="aout" style="color:var(--pi)">Keluar</button>
+</div>
+</section>
+<footer>Dibuat dengan ♥ untuk Rendra &amp; Sekar · Hatur nuhun<br><a data-go="admin">Portal Admin</a></footer>
+</main>
+
+<div id="lb"><img id="lbi" alt=""><div id="lbm"></div><div class="ctl" id="lbc"></div></div>
+<div id="ed"><div class="card"><img id="edi" alt=""><label>Keterangan</label><input id="edc" maxlength="160"><label>Kategori</label><select id="edk"></select><label>Filter</label><select id="edf"></select><div class="ctl" style="margin:12px 0"><button class="btn s o" id="rl">⟲ Putar kiri</button><button class="btn s o" id="rr">⟳ Putar kanan</button></div><div class="ctl"><button class="btn" id="eds">Simpan</button><button class="btn o" id="edx">Batal</button></div></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
